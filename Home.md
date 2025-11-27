@@ -70,10 +70,94 @@ Permite importar, exportar e editar registros do catálogo.
 ---
 
 ## 8. Estratégia de testes
-- Casos de teste unitários para classes Livro e Catálogo.  
-- Testes de importação/exportação de arquivos JSON e XML.  
-- Teste da função desfazer/refazer.  
-- Registro de resultados e correções.
+
+Plano de Testes
+Objetivo
+
+Validar que o back-end (book-catalog-ms) e o front-end funcionam corretamente, atendendo aos requisitos do catálogo de livros: CRUD, importação/exportação, e desfazer ações (Undo).
+
+1. Back-end
+1.1. Testes Unitários
+
+Foco: garantir que a lógica interna funciona de forma isolada.
+
+Domínio (Catalog, Book)
+Criar, atualizar, remover e listar livros corretamente.
+Tratar ISBN duplicado e inexistente.
+
+UndoManager / Memento
+Registrar estados, desfazer ações, lidar com histórico vazio.
+
+FormatFactory / JSON / XML
+Importar e exportar catálogo em JSON e XML.
+Tratar erros de formato inválido.
+
+1.2. Testes de Integração
+
+Foco: FastAPI funcionando com a lógica de negócio.
+
+CRUD completo via HTTP
+POST, GET, PUT, DELETE funcionando ponta a ponta.
+
+Import / Export
+Importar JSON/XML → Catálogo atualizado.
+Exportar JSON/XML → Conteúdo gerado corretamente.
+
+Undo
+Criar/editar/deletar → chamar /undo → estado anterior restaurado.
+
+1.3. Testes de API (Bruno)
+
+Foco: validar contrato, status codes e payloads.
+
+Requisições básicas para CRUD.
+
+Importação e exportação (JSON e XML).
+
+Undo (fluxo normal e histórico esgotado).
+
+Cenários de erro (ISBN inexistente, payload inválido, duplicado etc.).
+
+2. Front-end
+2.1. Testes Unitários
+
+Foco: componentes funcionam isolados.
+
+Lista de livros renderizando corretamente.
+
+Formulário de criação/edição validando campos.
+
+Exibição de erros e mensagens de sucesso.
+
+2.2. Testes de Integração
+
+Foco: FE conversando com BE.
+
+Criar livro → atualizar lista.
+
+Atualizar livro → refletir na UI.
+
+Excluir livro → remover da UI.
+
+Importar arquivo → mostrar novos livros.
+
+Exportar catálogo → gerar arquivo.
+
+Usar Undo pela interface.
+
+2.3. Testes Manuais (E2E simples)
+
+Fluxo completo:
+Criar → editar → excluir → desfazer → exportar → importar → validar estado final.
+
+3. Ferramentas
+
+pytest (unit e integração no back-end)
+
+Bruno para testes de API
+
+Framework de teste do front
+
 
 ---
 
